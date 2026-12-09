@@ -42,7 +42,9 @@ def build_features(bd, cfg):
 
     X, LR, elapsed, Pk = [], [], [], []
     for k in bd.ks:
-        since = k - bd.anchor + 1
+        since = k - bd.anchor
+        if since <= 0:
+            continue
         m = int(max(3, min(10, since // 2)))
         s_rec = _slope(P[k - m + 1:k + 1])
         s_prev = _slope(P[max(0, k - 2 * m + 1):k - m + 1])
